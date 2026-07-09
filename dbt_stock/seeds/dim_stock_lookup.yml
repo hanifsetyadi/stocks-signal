@@ -1,0 +1,7 @@
+version: 2
+
+seeds:
+  - name: dim_stock_lookup
+    config:
+      column_types:
+        market_cap: bigint

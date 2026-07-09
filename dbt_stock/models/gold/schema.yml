@@ -1,0 +1,78 @@
+version: 2
+
+models:
+  - name: gold_weekly_performance
+    description: >
+      Weekly OHLCV aggregation per ticker.
+      One row per ticker per week.
+    columns:
+      - name: ticker
+        tests: [not_null]
+      - name: week_start
+        tests: [not_null]
+      - name: weekly_return_pct
+        tests:
+          - dbt_utils.accepted_range:
+              min_value: -100
+              max_value: 1000
+              config:
+                severity: warn
+      - name: weekly_return_direction
+        tests:
+          - accepted_values:
+              values: ['positive', 'negative', 'flat']
+    tests:
+      - unique:
+          column_name: "ticker || '-' || week_start::text"
+
+  - name: gold_monthly_sector_performance
+    description: >
+      Monthly performance aggregated by sector.
+      One row per sector per month.
+    columns:
+      - name: sector
+        tests: [not_null]
+      - name: month_start
+        tests: [not_null]
+      - name: pct_tickers_positive
+        tests:
+          - dbt_utils.accepted_range:
+              min_value: 0
+              max_value: 100
+    tests:
+      - unique:
+          column_name: "sector || '-' || month_start::text"
+
+  - name: gold_daily_top_movers
+    description: >
+      Top 3 gainers and top 3 losers per trading day.
+      Max 6 rows per day.
+    columns:
+      - name: date
+        tests: [not_null]
+      - name: ticker
+        tests: [not_null]
+      - name: mover_type
+        tests:
+          - accepted_values:
+              values: ['gainer', 'loser']
+      - name: rank
+        tests:
+          - dbt_utils.accepted_range:
+              min_value: 1
+              max_value: 3
+
+  - name: gold_ticker_summary
+    description: >
+      Full snapshot per ticker. One row per ticker.
+      Used for overview table and scorecard widgets on dashboard.
+    columns:
+      - name: ticker
+        tests:
+          - not_null
+          - unique         # 1 row per ticker
+      - name: win_rate_pct
+        tests:
+          - dbt_utils.accepted_range:
+              min_value: 0
+              max_value: 100

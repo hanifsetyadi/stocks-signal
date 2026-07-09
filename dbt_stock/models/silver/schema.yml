@@ -1,0 +1,9 @@
+version: 2
+
+models:
+  - name: stock_silver
+    description: >
+      Enriched stock price data with all derived features.
+      One row per ticker per trading day.
+      Source: stg_stock_prices.
+

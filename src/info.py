@@ -1,6 +1,10 @@
 import yfinance as yf
 import pandas as pd
 import os
+import click
+
+@click.command
+@click.option('--ticker', default="", help="ticker input")
 
 def getinfo():
     TICKERS = [

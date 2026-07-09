@@ -1,0 +1,73 @@
+,ticker,sector,industry,market_cap,currency,exchange
+0,MSFT,Technology,Software - Infrastructure,2902586556416,USD,NMS
+1,AAPL,Technology,Consumer Electronics,4275929874432,USD,NMS
+2,NVDA,Technology,Semiconductors,4969906831360,USD,NMS
+3,GOOG,Communication Services,Internet Content & Information,4367737946112,USD,NMS
+4,AMZN,Consumer Cyclical,Internet Retail,2566108479488,USD,NMS
+5,META,Communication Services,Internet Content & Information,1439235178496,USD,NMS
+6,AVGO,Technology,Semiconductors,1817728778240,USD,NMS
+7,AMD,Technology,Semiconductors,834166325248,USD,NMS
+8,ORCL,Technology,Software - Infrastructure,529566367744,USD,NYQ
+9,CRM,Technology,Software - Application,135863910400,USD,NYQ
+10,INTC,Technology,Semiconductors,626088804352,USD,NMS
+11,TSLA,Consumer Cyclical,Auto Manufacturers,1526438821888,USD,NMS
+12,JPM,Financial Services,Banks - Diversified,859372847104,USD,NYQ
+13,BAC,Financial Services,Banks - Diversified,397551009792,USD,NYQ
+14,WFC,Financial Services,Banks - Diversified,256229670912,USD,NYQ
+15,GS,Financial Services,Capital Markets,313519144960,USD,NYQ
+16,MS,Financial Services,Capital Markets,337602052096,USD,NYQ
+17,V,Financial Services,Credit Services,613103173632,USD,NYQ
+18,MA,Financial Services,Credit Services,432938450944,USD,NYQ
+19,BRK-B,Financial Services,Insurance - Diversified,1055240683520,USD,NYQ
+20,BLK,Financial Services,Asset Management,168059666432,USD,NYQ
+21,AXP,Financial Services,Credit Services,222056333312,USD,NYQ
+22,LLY,Healthcare,Drug Manufacturers - General,1010342952960,USD,NYQ
+23,JNJ,Healthcare,Drug Manufacturers - General,579826352128,USD,NYQ
+24,UNH,Healthcare,Healthcare Plans,370995134464,USD,NYQ
+25,PFE,Healthcare,Drug Manufacturers - General,149382430720,USD,NYQ
+26,MRK,Healthcare,Drug Manufacturers - General,294032605184,USD,NYQ
+27,ABBV,Healthcare,Drug Manufacturers - General,402351718400,USD,NYQ
+28,TMO,Healthcare,Diagnostics & Research,174416822272,USD,NYQ
+29,ABT,Healthcare,Medical Devices,153593085952,USD,NYQ
+30,ISRG,Healthcare,Medical Instruments & Supplies,145582178304,USD,NMS
+31,DHR,Healthcare,Diagnostics & Research,127469494272,USD,NYQ
+32,WMT,Consumer Defensive,Discount Stores,963245899776,USD,NMS
+33,COST,Consumer Defensive,Discount Stores,435651411968,USD,NMS
+34,HD,Consumer Cyclical,Home Improvement Retail,327443152896,USD,NYQ
+35,MCD,Consumer Cyclical,Restaurants,202359177216,USD,NYQ
+36,NKE,Consumer Cyclical,Footwear & Accessories,66536255488,USD,NYQ
+37,SBUX,Consumer Cyclical,Restaurants,117434687488,USD,NMS
+38,PG,Consumer Defensive,Household & Personal Products,348381708288,USD,NYQ
+39,KO,Consumer Defensive,Beverages - Non-Alcoholic,355471097856,USD,NYQ
+40,PEP,Consumer Defensive,Beverages - Non-Alcoholic,197208571904,USD,NMS
+41,DIS,Communication Services,Entertainment,173720616960,USD,NYQ
+42,XOM,Energy,Oil & Gas Integrated,609348681728,USD,NYQ
+43,CVX,Energy,Oil & Gas Integrated,372866908160,USD,NYQ
+44,COP,Energy,Oil & Gas E&P,142516043776,USD,NYQ
+45,SLB,Energy,Oil & Gas Equipment & Services,83992338432,USD,NYQ
+46,EOG,Energy,Oil & Gas E&P,72783683584,USD,NYQ
+47,MPC,Energy,Oil & Gas Refining & Marketing,76948652032,USD,NYQ
+48,PSX,Energy,Oil & Gas Refining & Marketing,71947788288,USD,NYQ
+49,OXY,Energy,Oil & Gas E&P,56236646400,USD,NYQ
+50,KMI,Energy,Oil & Gas Midstream,71060938752,USD,NYQ
+51,DVN,Energy,Oil & Gas E&P,52260696064,USD,NYQ
+52,BBCA.JK,Financial Services,Banks - Regional,771048433778688,IDR,JKT
+53,BBRI.JK,Financial Services,Banks - Regional,450219007279104,IDR,JKT
+54,BMRI.JK,Financial Services,Banks - Regional,419999986483200,IDR,JKT
+55,BBNI.JK,Financial Services,Banks - Regional,141575829061632,IDR,JKT
+56,TLKM.JK,Communication Services,Telecom Services,289189610389504,IDR,JKT
+57,ASII.JK,Industrials,Conglomerates,195912064303104,IDR,JKT
+58,ICBP.JK,Consumer Defensive,Packaged Foods,76968590573568,IDR,JKT
+59,INDF.JK,Consumer Defensive,Packaged Foods,58389832925184,IDR,JKT
+60,UNVR.JK,Consumer Defensive,Household & Personal Products,63048849031168,IDR,JKT
+61,GOTO.JK,Technology,Software - Infrastructure,53100509396992,IDR,JKT
+62,AMRT.JK,Consumer Defensive,Grocery Stores,56912188014592,IDR,JKT
+63,CPIN.JK,Consumer Defensive,Farm Products,55917181665280,IDR,JKT
+64,ADRO.JK,Energy,Thermal Coal,66817145962496,IDR,JKT
+65,ITMG.JK,Energy,Thermal Coal,26060766838784,IDR,JKT
+66,MDKA.JK,Basic Materials,Other Industrial Metals & Mining,66902307110912,IDR,JKT
+67,ANTM.JK,Basic Materials,Gold,75216294248448,IDR,JKT
+68,PGAS.JK,Utilities,Utilities - Regulated Gas,38180376018944,IDR,JKT
+69,EXCL.JK,Communication Services,Telecom Services,46409650798592,IDR,JKT
+70,SMGR.JK,Basic Materials,Building Materials,10473771630592,IDR,JKT
+71,KLBF.JK,Healthcare,Drug Manufacturers - General,33484156436480,IDR,JKT

@@ -33,8 +33,9 @@ services:
     image: postgres:18
     restart: on-failure
     environment:
-      - POSTGRES_DB=postgres
+      - POSTGRES_DB=stock
       - POSTGRES_USER=postgres
       - POSTGRES_PASSWORD=postgres
     ports:
       - "5432:5432"
+    command: postgres -c listen_addresses='*'

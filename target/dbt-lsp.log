@@ -1,0 +1,16 @@
+==================== 2026-06-03T08:08:50.349117Z | 00000000-0000-0000-0000-000000000000 ====================
+==================== 2026-06-03T08:08:50.349301Z | 84fae907-31d1-4f3e-9e43-eab60e90cd41 ====================
+08:08:50.349328 [info ]: Starting dbt LSP server
+08:08:50.349341 [info ]: Connecting to LSP client on port 8000
+08:08:50.351373 [info ]: Successfully connected to LSP client
+08:08:50.351401 [info ]: Creating LSP service...
+08:08:50.447806 [info ]: Creating LSP server...
+08:08:50.447840 [info ]: Starting LSP server...
+08:08:50.496328 [info ]: Loading profiles.yml
+08:08:50.498636 [info ]: Loading profiles.yml
+08:08:50.500698 [info ]: Loading profiles.yml
+08:08:50.825963 [info ]: Loading profiles.yml
+08:08:51.337351 [info ]: Loading profiles.yml
+08:08:55.914745 [info ]: Loading profiles.yml
+08:09:23.596790 [info ]: Started loading project
+08:09:23.596994 [info ]: Finished loading project [  0.00s]

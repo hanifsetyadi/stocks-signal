@@ -1,0 +1,7 @@
+version: 2
+
+sources:
+  - name: bronze                  # Ini "panggilan" yang dicari dbt di {{ source('bronze', ...) }}
+    schema: bronze          # Ini NAMA SCHEMA ASLI yang kamu lihat di DBeaver!
+    tables:
+      - name: stock_prices        # Ini NAMA TABEL ASLI yang kamu lihat di DBeaver!

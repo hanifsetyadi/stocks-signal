@@ -37,6 +37,7 @@ def consumer():
         .withColumn("year",  year(col("date"))) \
         .withColumn("month", month(col("date"))) \
         .withColumn("day",   dayofmonth(col("date"))) \
+        .withColumn("ingested_at", col("ingested_at").cast("timestamp")) \
         .filter(col("ticker").isNotNull()) \
         .filter(col("close") > 0)
 
