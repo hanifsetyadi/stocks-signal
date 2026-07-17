@@ -1,5 +1,4 @@
 import click
-
 from commands.ticker import ticker
 
 @click.group()

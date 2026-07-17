@@ -4,6 +4,7 @@ from kafka import KafkaProducer
 from datetime import datetime, timezone
 import json, time
 from db import conn
+from services.ticker_service import ticker_lookup
 
 producer = KafkaProducer(
     bootstrap_servers="localhost:9092",
@@ -11,15 +12,7 @@ producer = KafkaProducer(
     key_serializer= lambda k: k.encode("utf-8"),
 )
 
-
-with conn.cursor() as cur:
-    cur.execute(
-        """
-            select tt.ticker from public.tracked_tickers tt 
-            where tt.active = true
-        """
-    )
-    tickers = cur.fetchall()
+tickers = ticker_lookup()
 
 # TICKERS = [
 #     "MSFT", "AAPL", "NVDA", "GOOG", "AMZN", "META", "AVGO", "AMD", "ORCL", "CRM",
@@ -36,7 +29,7 @@ with conn.cursor() as cur:
 def fetch_and_stream():
     for ticker in tickers:
         ticker = ticker[0]
-        df = yf.download(ticker, start="2023-01-01", end="2025-12-31", auto_adjust=True)
+        df = yf.download(ticker, start="2020-01-01", end="2025-12-31", auto_adjust=True)
         
         df.columns = df.columns.get_level_values(0)
         df.reset_index(inplace=True)
@@ -58,7 +51,6 @@ def fetch_and_stream():
                 value=message,
             )
             
-            # print(f"Sent: {ticker} | {message['date']} | close={message['close']}")
             print(f"Sent: {message}")
             time.sleep(0.02)
     producer.flush()

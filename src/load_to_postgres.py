@@ -18,36 +18,43 @@ PG_CONN = f"postgresql://{DB_USER}:{DB_PASSWORD}@{DB_HOST}:{DB_PORT}/{DB_NAME}"
 print(PG_CONN)
 engine = create_engine(PG_CONN)
 
-try: 
-    con = duckdb.connect()
-except Exception as e:
-    print("Failed to establish a connection to the database.")
-    raise e
+def load_to_postgres():
+    try: 
+        con = duckdb.connect()
+    except Exception as e:
+        print("Failed to establish a connection to the database.")
+        raise e
 
-try:
-    with engine.connect() as connection:
-        connection.execute(text(f"CREATE SCHEMA IF NOT EXISTS {schema};"))
-        connection.commit()
-    print(f"{schema} schema is ready")
-except Exception as e:
-    print(f"Failed to create schema: {e}")
-    raise e
+    try:
+        with engine.connect() as connection:
+            connection.execute(text(f"CREATE SCHEMA IF NOT EXISTS {schema};"))
+            connection.commit()
+        print(f"{schema} schema is ready")
+    except Exception as e:
+        print(f"Failed to create schema: {e}")
+        raise e
 
-df = con.execute("""
-    SELECT * FROM read_parquet(
-        '../data/bronze/stock_prices/**/*.parquet',
-        hive_partitioning = true
+    df = con.execute("""
+        SELECT * FROM read_parquet(
+            '../data/bronze/stock_prices/**/*.parquet',
+            hive_partitioning = true
+        )
+    """).df()
+
+    df = df.sort_values("ingested_at", ascending=False)
+    df = df.drop_duplicates(subset=["ticker", "date"], keep="first")
+
+    df.to_sql(
+        name="stock_prices",
+        schema=schema,
+        con=engine,
+        if_exists="append",
+        index=False,
+        method="multi",
+        chunksize=10000
     )
-""").df()
 
-df.to_sql(
-    name="stock_prices",
-    schema=schema,
-    con=engine,
-    if_exists="append",     # switch "replace" to "append" for incremental
-    index=False,
-    method="multi",
-    chunksize=10000
-)
+    print(f"Loaded {len(df):,} rows to PostgreSQL {schema}.stock_prices")
 
-print(f"Loaded {len(df):,} rows to PostgreSQL {schema}.stock_prices")
+if __name__ == "__main__":
+    load_to_postgres()

@@ -47,7 +47,7 @@ def consumer():
         .option("path", "../data/bronze/stock_prices/") \
         .option("checkpointLocation", "../data/checkpoints/stock_prices/") \
         .partitionBy("year", "month", "day") \
-        .trigger(processingTime="30 seconds") \
+        .trigger(availableNow=True) \
         .start()
 
     query.awaitTermination()

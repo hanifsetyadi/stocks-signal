@@ -5,6 +5,7 @@ description = "Add your description here"
 readme = "README.md"
 requires-python = ">=3.13"
 dependencies = [
+    "apache-airflow>=3.3.0",
     "dbt-core>=1.11.11",
     "dbt-postgres>=1.10.0",
     "duckdb-engine>=0.17.0",

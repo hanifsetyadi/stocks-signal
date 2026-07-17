@@ -40,3 +40,14 @@ def deactivate_ticker(ticker: str):
             """,
             (ticker.upper(),),
         )
+        
+def ticker_lookup():
+    with conn.cursor() as cur:
+        cur.execute(
+        """
+            select tt.ticker from public.tracked_tickers tt 
+            where tt.active = true
+        """
+    )
+        tickers = cur.fetchall()
+    return tickers

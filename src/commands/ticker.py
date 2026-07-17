@@ -2,12 +2,10 @@ import click
 
 from services.ticker_service import add_ticker
 
-
 @click.group()
 def ticker():
     """Manage tracked tickers."""
     pass
-
 
 @ticker.command()
 @click.argument("symbol")
